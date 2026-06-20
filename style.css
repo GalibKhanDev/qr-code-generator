@@ -1,0 +1,449 @@
+/* ============================================================
+   QR CODE GENERATOR — style.css
+   Author: Galib Khan
+   Description: Modern SaaS-style UI with dark/light mode,
+                responsive layout, and smooth micro-interactions.
+   ============================================================ */
+
+/* ── 1. CSS CUSTOM PROPERTIES ─────────────────────────────── */
+:root {
+  /* Brand */
+  --brand-start:   #6C63FF;
+  --brand-end:     #3ECFCF;
+  --brand-mid:     #5B8DEF;
+
+  /* Light theme surfaces */
+  --bg-page:       #eef0fb;
+  --bg-card:       #ffffff;
+  --bg-input:      #f4f5ff;
+  --bg-option:     #f0f2ff;
+
+  /* Text */
+  --text-primary:  #1a1a2e;
+  --text-secondary:#4a4a6a;
+  --text-muted:    #8888aa;
+
+  /* UI chrome */
+  --border:        #e2e4f3;
+  --shadow-card:   0 8px 40px rgba(108, 99, 255, 0.13);
+  --shadow-btn:    0 4px 14px rgba(108, 99, 255, 0.35);
+  --radius-card:   20px;
+  --radius-input:  12px;
+  --radius-btn:    10px;
+
+  /* Transitions */
+  --ease:          cubic-bezier(0.4, 0, 0.2, 1);
+  --dur:           0.22s;
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] {
+  --bg-page:       #0f0f1e;
+  --bg-card:       #1a1a2e;
+  --bg-input:      #22223a;
+  --bg-option:     #20203a;
+  --text-primary:  #e8e8ff;
+  --text-secondary:#9999cc;
+  --text-muted:    #5555aa;
+  --border:        #2c2c50;
+  --shadow-card:   0 8px 40px rgba(0,0,0,0.45);
+}
+
+/* ── 2. RESET & BASE ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  min-height: 100vh;
+  /* Subtle animated gradient background */
+  background-image: radial-gradient(ellipse at 20% 10%, rgba(108,99,255,0.12) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 90%, rgba(62,207,207,0.10) 0%, transparent 55%);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* ── 3. LAYOUT ────────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 2.5rem 1rem 3rem;
+  gap: 1.5rem;
+}
+
+/* ── 4. THEME TOGGLE ─────────────────────────────────────── */
+.theme-toggle {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.2rem;
+  z-index: 100;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.theme-toggle:hover {
+  transform: scale(1.12) rotate(15deg);
+  box-shadow: 0 4px 16px rgba(108,99,255,0.25);
+}
+
+/* ── 5. CARD ──────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+/* ── 6. CARD HEADER ──────────────────────────────────────── */
+.card__header {
+  /* Signature element: gradient top bar */
+  background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+  padding: 2.2rem 2rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo {
+  display: inline-flex;
+  filter: drop-shadow(0 4px 14px rgba(62,207,207,0.4));
+  transition: transform 0.35s var(--ease);
+}
+.logo:hover { transform: rotate(-6deg) scale(1.08); }
+
+.card__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.card__subtitle {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.82);
+  font-weight: 400;
+}
+
+/* ── 7. INPUT SECTION ────────────────────────────────────── */
+.card__input-section {
+  padding: 1.6rem 1.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Textarea container (needed for absolute copy button) */
+.textarea-wrapper {
+  position: relative;
+}
+
+.qr-textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-input);
+  padding: 0.85rem 3.5rem 0.85rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              background var(--dur) var(--ease);
+}
+.qr-textarea::placeholder { color: var(--text-muted); }
+.qr-textarea:focus {
+  border-color: var(--brand-start);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+
+/* Copy button — top-right corner of textarea */
+.btn-copy {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.7rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn-copy:hover { color: var(--brand-start); border-color: var(--brand-start); }
+
+/* Error message */
+.error-msg {
+  font-size: 0.82rem;
+  color: #e05252;
+  font-weight: 500;
+  background: rgba(224,82,82,0.08);
+  border: 1px solid rgba(224,82,82,0.2);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  animation: shake 0.35s var(--ease);
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+/* Controls row */
+.controls-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ── 8. OPTIONS ROW ─────────────────────────────────────── */
+.card__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.8rem 0;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 80px;
+}
+
+.option-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.option-select {
+  background: var(--bg-option);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+.option-select:focus { border-color: var(--brand-start); }
+
+.option-color {
+  width: 100%;
+  height: 36px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  cursor: pointer;
+  background: var(--bg-option);
+  transition: border-color var(--dur) var(--ease);
+}
+.option-color:hover { border-color: var(--brand-start); }
+
+/* ── 9. QR OUTPUT ───────────────────────────────────────── */
+.card__output {
+  padding: 1.5rem 1.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 200px;
+  justify-content: center;
+}
+
+/* Placeholder text shown before first generation */
+.qr-placeholder {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem 0;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-input);
+  width: 100%;
+}
+
+/* Container that holds the QR canvas */
+.qr-canvas-wrapper {
+  display: none; /* hidden until QR is generated */
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 30px rgba(108,99,255,0.18);
+  animation: popIn 0.4s var(--ease);
+  transition: box-shadow var(--dur) var(--ease);
+}
+.qr-canvas-wrapper.visible {
+  display: flex;
+}
+.qr-canvas-wrapper:hover {
+  box-shadow: 0 10px 40px rgba(108,99,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* QRCode.js injects a canvas or img here */
+#qrCode canvas,
+#qrCode img {
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.82); }
+  70%  { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── 10. BUTTONS ────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              background var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.96); }
+
+/* Primary — Generate */
+.btn--primary {
+  flex: 1;
+  padding: 0.7rem 1.2rem;
+  background: linear-gradient(135deg, var(--brand-start), var(--brand-mid));
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108,99,255,0.45);
+}
+
+/* Ghost — Clear */
+.btn--ghost {
+  padding: 0.7rem 1.1rem;
+  background: var(--bg-option);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+.btn--ghost:hover {
+  color: #e05252;
+  border-color: rgba(224,82,82,0.4);
+  background: rgba(224,82,82,0.06);
+}
+
+/* Download */
+.btn--download {
+  padding: 0.7rem 1.4rem;
+  background: linear-gradient(135deg, var(--brand-end), var(--brand-mid));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(62,207,207,0.35);
+}
+.btn--download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(62,207,207,0.45);
+}
+
+/* Built for Digital Heroes */
+.btn--heroes {
+  padding: 0.65rem 1.35rem;
+  background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(255,107,107,0.35);
+  font-size: 0.875rem;
+}
+.btn--heroes:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 22px rgba(255,107,107,0.45);
+}
+
+/* ── 11. FOOTER ─────────────────────────────────────────── */
+.site-footer {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+.footer-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.footer-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.footer-email {
+  font-size: 0.78rem;
+  color: var(--brand-start);
+  text-decoration: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.footer-email:hover { opacity: 0.75; text-decoration: underline; }
+
+/* ── 12. RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 500px) {
+  .wrapper { padding: 1.5rem 0.75rem 2.5rem; }
+  .card__header { padding: 1.6rem 1.2rem 1.4rem; }
+  .card__title  { font-size: 1.45rem; }
+  .card__input-section,
+  .card__options,
+  .card__output { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .site-footer  { flex-direction: column; align-items: flex-start; }
+  .controls-row { flex-direction: column; }
+  .btn--primary,
+  .btn--ghost   { width: 100%; }
+}
+
+/* ── 13. REDUCED MOTION ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
